@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">السلة</title>
+  <title>السلة</title>
   <link id="storeFavicon" rel="icon" type="image/png" href="/images/logo.png">
   <link rel="stylesheet" href="/css/style.css">
 
@@ -310,12 +310,9 @@
           nameArElement.textContent = storeNameAr;
         }
 
-        if (storeNameEn && nameEnElement) {
-          nameEnElement.textContent = storeNameEn;
-        }
-
-        if (storeNameAr || storeNameEn) {
-          document.title = `السلة | ${storeNameAr || storeNameEn}`;
+        const titleNames = [storeNameAr, storeNameEn].filter(Boolean).join(' | ');
+        if (titleNames) {
+          document.title = 'السلة | ' + titleNames;
         }
 
         if (storeNameAr && logoElement) {
@@ -687,6 +684,5 @@
   </script>
 
   <script src="/js/brand-palette.js"></script>
-  <script src="/js/currency-converter.js"></script>
 </body>
 </html>
